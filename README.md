@@ -1,24 +1,52 @@
-#  Autonomous Racing Control with Obstacle Avoidance
+# Constrained Nonlinear MPC for Autonomous Racing
 
 ![Demo](assets/1.gif)
 
-![bicycleMPC](https://img.shields.io/badge/bicycle-MPC-blue)
-![Primary language](https://img.shields.io/badge/MATLAB-100.0%25-orange)
-![License](https://img.shields.io/badge/license-MIT-red)
+![MPC](https://img.shields.io/badge/Control-MPC-blue)
+![MATLAB](https://img.shields.io/badge/Language-MATLAB-orange)
 
 
-This project implements model predictive control (MPC) and trajectory optimization for autonomous navigation of a nonlinear bicycle model on a pre-defined race track. The vehicle is tasked with completing the Circuit of the Americas track as quickly and safely as possible, using both offline planning and real-time control strategies.
+## Project Summary
 
-**Time-Optimal Trajectory Planning**
+This project implements a high-performance Model Predictive Control (MPC) framework for autonomous racing on the Circuit of the Americas track. The controller combines time-optimal trajectory planning with real-time obstacle avoidance while enforcing nonlinear vehicle dynamics and safety constraints.
 
-the controller is optimized to minimize lap time on an obstacle-free map. 
+The objective is to complete the track as quickly as possible without violating steering, traction, or collision limits.
 
-**Real-Time Obstacle-Aware MPC**
+---
 
-the controller is extended to a receding-horizon control framework to dynamically avoid randomly placed obstacles detected within a limited sensing range (150 meters).
+## Key Capabilities
 
-**Key Features**
-  -	Nonlinear bicycle dynamics with lateral tire forces using the Pacejka “Magic Formula”
-  -	Trajectory optimization with constraints on traction and steering
-  -	Receding horizon control for real-time reactive obstacle avoidance
-  -	MATLAB implementation using provided simulation tools (e.g., forwardIntegrateControlInput, senseObstacles, generateRandomObstacles)
+- Nonlinear bicycle vehicle model  
+- Pacejka tire force modeling for realistic lateral dynamics  
+- Time-optimal trajectory generation  
+- Receding-horizon MPC for real-time control  
+- Dynamic obstacle avoidance with 150 m sensing range  
+- Steering, traction, and track boundary constraint handling  
+
+---
+
+## Control Architecture
+
+### Offline Phase – Time-Optimal Planning  
+An optimal control problem is solved to compute the fastest feasible racing line on an obstacle-free track while respecting dynamic and actuation constraints.
+
+### Online Phase – Obstacle-Aware MPC  
+A receding-horizon controller updates control inputs at each time step, reacting to randomly generated obstacles while maintaining feasibility and performance.
+
+---
+
+## Implementation
+
+- MATLAB-based simulation environment  
+- Nonlinear vehicle dynamics integration  
+- Constrained MPC formulation  
+- Integrated obstacle sensing and control update pipeline  
+
+---
+
+## Applications
+
+- Autonomous racing systems  
+- High-speed vehicle control  
+- Advanced driver assistance systems (ADAS)  
+- Nonlinear constrained control validation
